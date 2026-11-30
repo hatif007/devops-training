@@ -1,5 +1,4 @@
 name: DevOps Training CI
-
 on:
   push:
     branches:
@@ -7,6 +6,21 @@ on:
   pull_request:
     branches:
       - dev
-  jobs:
+env:      
+  IMAGE_TAG: docker-${{ github.run_number }}
+jobs:
+  validation:
+    name: Validate Application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          repository: hatif007/devops-training
+      - name:  helm lint
+        run:  helm lint ./devops-training    
+      - name:  helm template
+        run:  helm template training-ci ./devops-training -n devops-training   
+      - name:  docker build
+        run:  docker build -t devops-training:$IMAGE_TAG .     
 
-    
