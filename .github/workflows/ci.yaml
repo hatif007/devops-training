@@ -6,6 +6,9 @@ on:
   pull_request:
     branches:
       - dev
+permissions:
+  contents: read
+  
 env:      
   IMAGE_TAG: docker-${{ github.run_number }}
 jobs:
@@ -22,5 +25,30 @@ jobs:
       - name:  helm template
         run:  helm template training-ci ./devops-training -n devops-training   
       - name:  docker build
-        run:  docker build -t devops-training:$IMAGE_TAG .     
-
+        run:  docker build -t devops-training:$IMAGE_TAG .   
+      
+      
+  publish:
+    needs: validation
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'push' && github.event.ref == 'refs/heads/dev' }}
+    permissions:
+      contents: read
+      packages: write  
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          repository: hatif007/devops-training
+      - name:  docker build
+        run:  docker build -t devops-training:$IMAGE_TAG .   
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }} 
+      - name: docker tag
+        run:  docker tag devops-training:$IMAGE_TAG ghcr.io/${{ github.repository }}:$IMAGE_TAG
+      - name: docker push 
+        run:  docker push ghcr.io/${{ github.repository }}:${{ env.IMAGE_TAG }}          
