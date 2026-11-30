@@ -1,22 +1,27 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: devops-app
-  namespace: devops-training
+  name: {{ .Release.Name }}
   labels:
-    app: devops-app
+    app: {{ .Release.Name }}
 spec:
-  replicas: 2
+  replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: devops-app
+      app: {{ .Release.Name }}
   template:
     metadata:
       labels:
-        app: devops-app
+        app: {{ .Release.Name }}
     spec:
       containers:
-      - name: flask-app
-        image: devops-training:1.0.0
-        ports:
-        - containerPort: 5000
+        - name: {{ .Release.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ .Values.containerPort }}
+          livenessProbe:
+            {{- toYaml .Values.livenessProbe | nindent 12 }}
+          readinessProbe:
+            {{- toYaml .Values.readinessProbe | nindent 12 }}
