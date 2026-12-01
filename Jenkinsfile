@@ -6,9 +6,9 @@ pipeline {
    stages {
         stage('Environment Validation') {
             steps {
-                sh 'git --version'
-                 sh 'helm version --short'
-                  sh 'docker --version'
+                sh 'helm lint ./devops-training devops-training'
+                 sh ' helm template --api-versions networking.k8s.io/v1,cert-manager.io/v1  training-ci ./devops-training '
+                  
             }
         }
     }
