@@ -40,5 +40,13 @@ environment {
 }
                  
 }
+ stage('docker login  ') {
+            steps {
+                
+      sh 'docker tag devops-training:$IMAGE_TAG $REGISTRY/hatif007/devops-training.:$IMAGE_TAG'
+}
+                 
+}
+
         }
    }
