@@ -1,6 +1,12 @@
 pipeline {
    agent { label 'devops' }
-
+environment {
+       
+       
+        IMAGE_TAG  = "jenkins- ${BUILD_ID}"
+       
+        
+    }
 
    
    stages {
@@ -21,7 +27,7 @@ pipeline {
         stage('docker build ') {
             steps {
                 
-                 sh 'docker build -t  devops-training:ci .'
+                 sh 'docker build -t  devops-training:${IMAGE_TAG} .'
                  
 }
         }
