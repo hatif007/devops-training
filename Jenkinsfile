@@ -58,5 +58,13 @@ environment {
 }
                  
 }
+ 
+          
+    }          
+     post {
+    always     { sh 'docker logout $REGISTRY'}
+
         }
    }
+}
+
