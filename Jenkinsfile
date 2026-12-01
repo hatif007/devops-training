@@ -27,7 +27,7 @@ environment {
         stage('docker build ') {
             steps {
                 
-                 sh 'docker build -t  devops-training:${IMAGE_TAG} .'
+                 sh 'docker build -t devops-training:${IMAGE_TAG} .'
                  
 }
         }
