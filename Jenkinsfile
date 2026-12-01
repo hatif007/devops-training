@@ -36,7 +36,7 @@ environment {
         stage('docker login  ') {
             steps {
                 
-      sh 'printf '%s' "$GHCR_CREDS_PSW" | docker login ${REGISTRY} -u "${GHCR_CREDS_USR}" --password-stdin'
+      sh 'printf "$GHCR_CREDS_PSW" | docker login ${REGISTRY} -u "${GHCR_CREDS_USR}" --password-stdin'
 }
                  
 }
