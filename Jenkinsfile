@@ -1,5 +1,8 @@
 pipeline {
    agent { label 'devops' }
+   triggers {
+    pollSCM('H/5 * * * *')
+}
 environment {
        
        
