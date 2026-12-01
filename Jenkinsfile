@@ -20,6 +20,7 @@ environment {
                 sh 'git --version'
                  sh 'helm version --short'
                   sh 'docker --version'
+                  sh 'echo $GIT_BRANCH'
             }
         }
          stage('helm Validation') {
