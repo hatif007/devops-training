@@ -4,6 +4,8 @@ environment {
        
        
         IMAGE_TAG  = "jenkins-${BUILD_ID}"
+        GHCR_CREDS = credentials('github-ghcr')
+         REGISTRY = 'ghcr.io'
        
         
     }
@@ -31,5 +33,12 @@ environment {
                  
 }
         }
-   }
+        stage('docker login  ') {
+            steps {
+                
+      sh 'printf '%s' "$GHCR_CREDS_PSW" | docker login ${REGISTRY} -u "${GHCR_CREDS_USR}" --password-stdin'
 }
+                 
+}
+        }
+   }
