@@ -36,14 +36,19 @@ environment {
                  
 }
         }
-        stage('docker login  ') {
-            steps {
-                
-      sh 'printf "$GHCR_CREDS_PSW" | docker login ${REGISTRY} -u "${GHCR_CREDS_USR}" --password-stdin'
+        stage('docker login') {
+    when {
+        environment name: 'GIT_BRANCH', value: 'origin/dev'
+    }
+    steps {
+        sh 'printf "%s" "$GHCR_CREDS_PSW" | docker login "${REGISTRY}" -u "${GHCR_CREDS_USR}" --password-stdin'
+    }
 }
-                 
-}
+
  stage('docker tag  ') {
+    when {
+        environment name: 'GIT_BRANCH', value: 'origin/dev'
+    }
             steps {
                 
       sh 'docker tag devops-training:$IMAGE_TAG $REGISTRY/hatif007/devops-training:$IMAGE_TAG'
@@ -51,6 +56,9 @@ environment {
                  
 }
  stage('docker push  ') {
+    when {
+        environment name: 'GIT_BRANCH', value: 'origin/dev'
+    }
             steps {
                 
       sh 'docker image push $REGISTRY/hatif007/devops-training:$IMAGE_TAG'
