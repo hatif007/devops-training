@@ -40,7 +40,7 @@ environment {
 }
                  
 }
- stage('docker login  ') {
+ stage('docker tag  ') {
             steps {
                 
       sh 'docker tag devops-training:$IMAGE_TAG $REGISTRY/hatif007/devops-training.:$IMAGE_TAG'
