@@ -50,8 +50,8 @@ environment {
  stage('docker push  ') {
             steps {
                 
-      sh 'docker image push
-$REGISTRY/hatif007/devops-training:$IMAGE_TAG'
+      sh 'docker image push $REGISTRY/hatif007/devops-training:$IMAGE_TAG'
+
 }
                  
 }
