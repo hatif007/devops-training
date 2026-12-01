@@ -4,20 +4,25 @@ pipeline {
 
    
    stages {
-        stage('Helm Validation') {
+        stage('Environment Validation') {
             steps {
-                sh 'helm lint ./devops-training '
-                 sh ' helm template  training-ci ./devops-training -n devops-training '
-                  
+                sh 'git --version'
+                 sh 'helm version --short'
+                  sh 'docker --version'
             }
         }
-    }
-     stages {
-        stage('docker build') {
+         stage('helm Validation') {
             steps {
-                sh 'docker build -t  devops-training:ci .'
-                
-                  
+                sh 'helm lint ./devops-training '
+                 sh 'helm template  training-ci ./devops-training -n devops-training'
+                 
+            }
+        }
+        stage('docker build ') {
+            steps {
+                sh 'docker build'
+                 sh 'docker build -t  devops-training:ci .'
+                 
             }
         }
     }
