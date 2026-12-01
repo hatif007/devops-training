@@ -3,7 +3,7 @@ pipeline {
 environment {
        
        
-        IMAGE_TAG  = "jenkins- ${BUILD_ID}"
+        IMAGE_TAG  = "jenkins-${BUILD_ID}"
        
         
     }
