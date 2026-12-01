@@ -12,4 +12,13 @@ pipeline {
             }
         }
     }
+     stages {
+        stage('docker build') {
+            steps {
+                sh 'docker build -t  devops-training:ci .'
+                
+                  
+            }
+        }
+    }
 }
